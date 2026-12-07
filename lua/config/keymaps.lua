@@ -1,11 +1,15 @@
 -- General keymaps. Plugin-specific mappings live in their plugin spec
 -- (`keys = { ... }`) under lua/plugins/.
 
--- Disable mouse/trackpad scrolling (opinionated: remove this block to keep it)
-for _, modifier in ipairs({ "", "S-", "C-" }) do
-  for _, direction in ipairs({ "Up", "Down", "Left", "Right" }) do
-    for _, mode in ipairs({ "", "i" }) do
-      vim.keymap.set(mode, "<" .. modifier .. "ScrollWheel" .. direction .. ">", "<Nop>")
+-- Mouse: scrolling is the only thing it does. Every button press, drag and
+-- release is a no-op, so clicks don't move the cursor, focus windows, open
+-- the right-click menu, paste (middle click) or select text. Releases need
+-- mapping too: a release away from the press point, or the release of a
+-- double-click, starts Visual mode on its own.
+for _, button in ipairs({ "Left", "Right", "Middle", "X1", "X2" }) do
+  for _, mod in ipairs({ "", "2-", "3-", "4-", "S-", "C-", "A-", "D-" }) do
+    for _, event in ipairs({ "Mouse", "Drag", "Release" }) do
+      vim.keymap.set({ "n", "x", "s", "o", "i", "t" }, "<" .. mod .. button .. event .. ">", "<Nop>")
     end
   end
 end
